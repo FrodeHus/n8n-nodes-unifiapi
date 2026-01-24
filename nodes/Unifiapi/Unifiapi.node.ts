@@ -1,5 +1,6 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 import { firewallDescription } from './resources/firewall';
+import { sitesDescription } from './resources/sites';
 
 export class Unifiapi implements INodeType {
 	description: INodeTypeDescription = {
@@ -36,10 +37,15 @@ export class Unifiapi implements INodeType {
 						name: 'Firewall',
 						value: 'firewall',
 					},
+					{
+						name: 'Site',
+						value: 'sites',
+					},
 				],
 				default: 'firewall',
 			},
 			...firewallDescription,
+			...sitesDescription,
 		],
 	};
 }
