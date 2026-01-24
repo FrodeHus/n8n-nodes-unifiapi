@@ -1,6 +1,5 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
-import { userDescription } from './resources/user';
-import { companyDescription } from './resources/company';
+import { firewallDescription } from './resources/firewall';
 
 export class Unifiapi implements INodeType {
 	description: INodeTypeDescription = {
@@ -17,9 +16,10 @@ export class Unifiapi implements INodeType {
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
-		credentials: [{ name: 'unifiapiApi', required: true }],
+		credentials: [{ name: 'unifiApi', required: true }],
 		requestDefaults: {
 			baseURL: 'https://192.168.1.1/proxy/network/integration',
+			skipSslCertificateValidation: true,
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',
@@ -33,18 +33,13 @@ export class Unifiapi implements INodeType {
 				noDataExpression: true,
 				options: [
 					{
-						name: 'User',
-						value: 'user',
-					},
-					{
-						name: 'Company',
-						value: 'company',
+						name: 'Firewall',
+						value: 'firewall',
 					},
 				],
-				default: 'user',
+				default: 'firewall',
 			},
-			...userDescription,
-			...companyDescription,
+			...firewallDescription,
 		],
 	};
 }

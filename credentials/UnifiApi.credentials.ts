@@ -5,10 +5,10 @@ import type {
 	INodeProperties,
 } from 'n8n-workflow';
 
-export class UnifiapiApi implements ICredentialType {
-	name = 'unifiapiApi';
+export class UnifiApi implements ICredentialType {
+	name = 'unifiApi';
 
-	displayName = 'Unifiapi API';
+	displayName = 'Unifi API';
 
 	// Link to your community node's README
 	documentationUrl = 'https://github.com/org/-unifiapi?tab=readme-ov-file#credentials';
@@ -22,6 +22,13 @@ export class UnifiapiApi implements ICredentialType {
 			required: true,
 			default: '',
 		},
+		{
+			displayName: 'Allow Self-Signed Certificates',
+			name: 'allowSelfSignedCertificates',
+			type: 'boolean',
+			default: true,
+			description: 'Whether to allow self-signed certificates',
+		}
 	];
 
 	authenticate: IAuthenticateGeneric = {
@@ -36,7 +43,9 @@ export class UnifiapiApi implements ICredentialType {
 	test: ICredentialTestRequest = {
 		request: {
 			baseURL: 'https://192.168.1.1/proxy/network/integration',
-			url: '/v1/user',
+			url: '/v1/info',
+			skipSslCertificateValidation: '={{$credentials.allowSelfSignedCertificates}}',
+			method: 'GET',
 		},
 	};
 }

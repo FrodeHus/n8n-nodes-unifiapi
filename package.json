@@ -23,7 +23,9 @@
   "n8n": {
     "n8nNodesApiVersion": 1,
     "strict": true,
-    "credentials": ["dist/credentials/UnifiapiApi.credentials.js"],
+    "credentials": [
+      "dist/credentials/UnifiApi.credentials.js"
+    ],
     "nodes": ["dist/nodes/Unifiapi/Unifiapi.node.js"]
   },
   "devDependencies": {
