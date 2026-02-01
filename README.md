@@ -1,8 +1,8 @@
 # n8n-nodes-unifiapi
 
-This is an n8n community node. It lets you use _app/service name_ in your n8n workflows.
+This is an n8n community node. It lets you use Unifi API in your n8n workflows.
 
-_App/service name_ is _one or two sentences describing the service this node integrates with_.
+_Unifi API is a set of RESTful endpoints that allow you to interact with Ubiquiti's Unifi network management system._
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
@@ -20,7 +20,9 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 ## Operations
 
-_List the operations supported by your node._
+- List Sites: Retrieve a list of all sites managed by the Unifi controller.
+- List Firewall Policies: Get all firewall policies for a specified site.
+- List Network Lists: Fetch all network lists associated with a site.
 
 ## Credentials
 

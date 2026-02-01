@@ -1,14 +1,14 @@
 {
   "name": "n8n-nodes-unifiapi",
   "version": "0.1.0",
-  "description": "",
+  "description": "n8n nodes for Unifi Controller API",
   "license": "MIT",
   "homepage": "",
   "keywords": ["n8n-community-node-package"],
   "author": { "name": "FrodeHus", "email": "frode.hus@outlook.com" },
   "repository": {
     "type": "git",
-    "url": "https://github.com/<...>/n8n-nodes-<...>.git"
+    "url": "https://github.com/FrodeHus/n8n-nodes-unifiapi.git"
   },
   "scripts": {
     "build": "n8n-node build",
